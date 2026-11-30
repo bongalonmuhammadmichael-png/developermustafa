@@ -269,7 +269,7 @@ export default async function ProjectDetails({ params }: PageProps) {
             </p>
 
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Let's build something meaningful.
+              Let&apos;s build something meaningful.
             </h2>
           </div>
 

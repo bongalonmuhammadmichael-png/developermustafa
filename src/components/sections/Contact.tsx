@@ -18,18 +18,18 @@ export default function Contact() {
             </p>
 
             <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Let's work together.
+              Let&apos;s work together.
             </h2>
           </div>
 
           <div className="max-w-2xl">
             <p className="text-xl leading-9 tracking-tight sm:text-2xl">
               Have an opportunity, a project, or an idea in mind?
-              I'd be happy to hear from you.
+              I&apos;d be happy to hear from you.
             </p>
 
             <p className="mt-6 text-base leading-8 text-muted">
-              I'm open to opportunities where I can contribute
+              I&apos;m open to opportunities where I can contribute
               my creative background, design perspective, and
               web development skills while continuing to grow
               professionally.

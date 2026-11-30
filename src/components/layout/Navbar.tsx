@@ -60,7 +60,7 @@ export default function Navbar() {
           onClick={closeMenu}
           className="button-primary mt-5 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-medium"
         >
-          Let's talk <span className="ml-2" aria-hidden="true">↗</span>
+          Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span>
         </Link>
 
         {/* Mobile Menu Button */}
@@ -127,7 +127,7 @@ export default function Navbar() {
             onClick={closeMenu}
             className="mt-5 inline-flex items-center justify-center rounded-full bg-foreground px-6 py-4 text-sm font-medium text-background"
           >
-            Let's talk <span className="ml-2" aria-hidden="true">↗</span>
+            Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span>
           </Link>
         </nav>
       </div>

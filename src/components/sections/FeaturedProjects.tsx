@@ -22,7 +22,7 @@ export default function FeaturedProjects() {
             </p>
 
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-              Things I've built.
+              Things I&apos;ve built.
             </h2>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-muted">

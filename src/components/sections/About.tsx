@@ -43,7 +43,7 @@ export default function About() {
           {/* Personal Story */}
           <div className="max-w-3xl">
             <p className="text-xl leading-9 tracking-tight sm:text-2xl">
-              I'm Mustafa — a creative professional with a background
+              I&aposm Bongalon M. Mustafa — a creative professional with a background
               in multimedia design and a growing focus on web development.
               I enjoy combining creativity, technology, and problem-solving
               to build meaningful digital experiences.
@@ -60,13 +60,13 @@ export default function About() {
               <p>
                 Through professional experience in graphic design,
                 customer service, freelance multimedia work, and data
-                annotation, I've developed a broader understanding of
+                annotation, I&apos;ve developed a broader understanding of
                 communication, collaboration, and working with different
                 kinds of challenges.
               </p>
 
               <p>
-                I'm now focusing on web development, building projects
+                I&apos;m now focusing on web development, building projects
                 with technologies such as React, Next.js, PHP, Laravel,
                 and MySQL. My goal is to bring my design perspective
                 and technical skills together to create useful,

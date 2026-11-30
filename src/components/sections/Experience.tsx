@@ -71,7 +71,7 @@ export default function Experience() {
             </p>
 
             <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-              Where I've worked.
+              Where I&apos;ve worked.
             </h2>
           </div>
 
