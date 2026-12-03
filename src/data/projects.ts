@@ -70,4 +70,26 @@ export const projects: Project[] = [
     featured: true,
     status: "Completed",
   },
+  {
+    title: "LIBRARY MANAGEMENT SYSTEM",
+    slug: "library-management-system",
+    image: "/images/projects/library-management-system.png",
+    category: "Full-Stack Development",
+    description:
+      "A web-based library management system designed to centralize book records, simplify book management, and make library information easier to access. It provides separate access levels for administrators and employees.",
+    technologies: [
+      "Laravel 13",
+      "PHP",
+      "MySQL",
+      "Vue 3",
+      "Inertia.js",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
+    githubUrl:
+      "https://github.com/bongalonmuhammadmichael-png/library-management-system",
+    liveUrl: null,
+    featured: true,
+    status: "Completed",
+  },
 ];
