@@ -39,82 +39,86 @@ export default function FeaturedProjects() {
         {/* Project Grid */}
         <div className="grid gap-10 md:grid-cols-2">
           {featuredProjects.map((project, index) => (
-            <article key={project.slug} className="group min-w-0">
+            <article
+              key={project.slug}
+              className="group min-w-0"
+            >
 
-              {/* Project Screenshot */}
+              {/* Project Card - Opens Individual Project Page */}
               <Link
                 href={`/projects/${project.slug}`}
-                className="relative block aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-background transition-colors duration-300 hover:border-accent"
+                className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                aria-label={`View ${project.title} project details`}
               >
-                <Image
-                  src={project.image}
-                  alt={`${project.title} analytics dashboard`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-              </Link>
+                {/* Project Screenshot */}
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-background transition-colors duration-300 group-hover:border-accent">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} project screenshot`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
 
-              {/* Project Information */}
-              <div className="mt-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-widest text-accent">
-                      {String(index + 1).padStart(2, "0")} / {project.category}
-                    </p>
+                {/* Project Information */}
+                <div className="mt-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-widest text-accent">
+                        {String(index + 1).padStart(2, "0")} / {project.category}
+                      </p>
 
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="mt-2 inline-block text-2xl font-semibold tracking-tight transition-colors duration-200 hover:text-accent"
-                    >
-                      {project.title}
-                      <span aria-hidden="true"> ↗</span>
-                    </Link>
+                      <h3 className="mt-2 text-2xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-accent">
+                        {project.title}
+                        <span aria-hidden="true"> ↗</span>
+                      </h3>
+                    </div>
+
+                    <span className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted">
+                      {project.status}
+                    </span>
                   </div>
 
-                  <span className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted">
-                    {project.status}
-                  </span>
+                  <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+                    {project.description}
+                  </p>
+
+                  {/* Technology Tags */}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
                 </div>
+              </Link>
 
-                <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-                  {project.description}
-                </p>
+              {/* External Project Links */}
+              <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border pt-5">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium transition-colors duration-200 hover:text-accent"
+                >
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
 
-                {/* Technology Tags */}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted transition-colors duration-200 hover:border-accent hover:text-foreground"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Project Links */}
-                <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-border pt-5">
+                {project.liveUrl && (
                   <a
-                    href={project.githubUrl}
+                    href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-medium transition-colors duration-200 hover:text-accent"
                   >
-                    GitHub <span aria-hidden="true">↗</span>
+                    Live Preview <span aria-hidden="true">↗</span>
                   </a>
-
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium transition-colors duration-200 hover:text-accent"
-                    >
-                      Live Preview <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
             </article>
           ))}
