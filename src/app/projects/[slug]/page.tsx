@@ -3,45 +3,184 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
 
-const insightDetails = {
-  challenge:
-    "Business information can become difficult to understand when performance data is scattered across different views. INSIGHT was designed to bring important business metrics into one organized dashboard.",
-  solution:
-    "I developed a responsive analytics dashboard that presents business performance through clear visualizations, organized data tables, and dedicated management pages.",
-  features: [
-    {
-      title: "Analytics Overview",
-      description:
-        "A central dashboard featuring key performance indicators, revenue trends, and business insights.",
-    },
-    {
-      title: "Customer Management",
-      description:
-        "A dedicated interface for viewing, searching, and filtering customer records.",
-    },
-    {
-      title: "Product Management",
-      description:
-        "Organized product information with category and stock filters.",
-    },
-    {
-      title: "Transaction Management",
-      description:
-        "A structured transaction table with search, status filters, and detail views.",
-    },
-    {
-      title: "Reports & Analytics",
-      description:
-        "Visual reports and summaries to make business performance easier to understand.",
-    },
-    {
-      title: "User Settings",
-      description:
-        "Personalization options for appearance, notifications, and regional preferences.",
-    },
-  ],
-  learning:
-    "This project helped me strengthen my skills in building reusable React components, organizing application structure, presenting data with charts, and creating responsive user interfaces.",
+type ProjectFeature = {
+  title: string;
+  description: string;
+};
+
+type ProjectDetails = {
+  challenge: string;
+  solution: string;
+  features: ProjectFeature[];
+  learning: string;
+};
+
+const projectDetails: Record<string, ProjectDetails> = {
+  insight: {
+    challenge:
+      "Business information can become difficult to understand when performance data is scattered across different views. INSIGHT was designed to bring important business metrics into one organized dashboard.",
+
+    solution:
+      "I developed a responsive analytics dashboard that presents business performance through clear visualizations, organized data tables, and dedicated management pages.",
+
+    features: [
+      {
+        title: "Analytics Overview",
+        description:
+          "A central dashboard featuring key performance indicators, revenue trends, and business insights.",
+      },
+      {
+        title: "Customer Management",
+        description:
+          "A dedicated interface for viewing, searching, and filtering customer records.",
+      },
+      {
+        title: "Product Management",
+        description:
+          "Organized product information with category and stock filters.",
+      },
+      {
+        title: "Transaction Management",
+        description:
+          "A structured transaction table with search, status filters, and detail views.",
+      },
+      {
+        title: "Reports & Analytics",
+        description:
+          "Visual reports and summaries to make business performance easier to understand.",
+      },
+      {
+        title: "User Settings",
+        description:
+          "Personalization options for appearance, notifications, and regional preferences.",
+      },
+    ],
+
+    learning:
+      "This project helped me strengthen my skills in building reusable React components, organizing application structure, presenting data with charts, and creating responsive user interfaces.",
+  },
+
+  pixora: {
+    challenge:
+      "Online shopping experiences need to make it easy for customers to discover products, compare options, save favorites, and manage their purchases. PIXORA was created to bring these shopping interactions together in one accessible marketplace.",
+
+    solution:
+      "I developed a responsive e-commerce marketplace with product discovery, individual product details, shopping cart and wishlist functionality, and a simulated checkout experience.",
+
+    features: [
+      {
+        title: "Product Discovery",
+        description:
+          "A multi-category marketplace interface that helps customers browse and explore available products.",
+      },
+      {
+        title: "Product Details",
+        description:
+          "Individual product views presenting product information and purchasing options.",
+      },
+      {
+        title: "Shopping Cart",
+        description:
+          "An interactive cart experience for adding products and reviewing selected items.",
+      },
+      {
+        title: "Wishlist",
+        description:
+          "A dedicated space for saving favorite products and accessing them later.",
+      },
+      {
+        title: "Simulated Checkout",
+        description:
+          "A frontend checkout flow that guides users through the purchase experience without processing real payments.",
+      },
+      {
+        title: "Order Confirmation",
+        description:
+          "A confirmation experience displayed after completing the simulated checkout process.",
+      },
+    ],
+
+    learning:
+      "This project strengthened my understanding of React application architecture, reusable components, state management with Zustand, and building interactive shopping experiences. It also helped me improve how I organize product data and manage cart and wishlist interactions.",
+  },
+
+  "business-hub": {
+    challenge:
+      "Managing business operations can become difficult when team information, project activities, and important business records are spread across different places. BUSINESS HUB was designed to provide a more organized and centralized workspace.",
+
+    solution:
+      "I built a business management application using Laravel 13, PHP, and MySQL. Its interface brings together business management concepts such as team organization, project tracking, and activity reporting within one workspace.",
+
+    features: [
+      {
+        title: "Team Management",
+        description:
+          "A workspace interface designed to help organize team members and access roles.",
+      },
+      {
+        title: "Project Tracking",
+        description:
+          "A project management area for keeping track of projects, their progress, and scheduled activities.",
+      },
+      {
+        title: "Reports & Activity",
+        description:
+          "A centralized view for reviewing business activity and accessing reports.",
+      },
+      {
+        title: "Centralized Workspace",
+        description:
+          "An organized application experience that brings important business management areas together.",
+      },
+    ],
+
+    learning:
+      "This project gave me practical experience working with Laravel, PHP, and MySQL while developing a business-oriented application. It also helped me understand how to structure a larger application around different management areas and organize its user interface.",
+  },
+
+  "library-management-system": {
+    challenge:
+      "Managing library books becomes difficult when information is not properly organized. Finding book records, maintaining member information, and keeping track of borrowing activities can take additional time without a centralized system.",
+
+    solution:
+      "I developed a web-based Library Management System using Laravel 13, Vue 3, Inertia.js, PHP, and MySQL. The application provides a centralized way to manage library information, with separate access levels for administrators and employees.",
+
+    features: [
+      {
+        title: "Book Management",
+        description:
+          "An organized area for managing book records and keeping library information accessible.",
+      },
+      {
+        title: "Member Management",
+        description:
+          "A dedicated management area for maintaining library member records.",
+      },
+      {
+        title: "Borrowing Management",
+        description:
+          "A borrowing management interface for organizing library borrowing activities.",
+      },
+      {
+        title: "Category & Author Management",
+        description:
+          "Organized management areas for book categories and author information.",
+      },
+      {
+        title: "Shelf Management",
+        description:
+          "A dedicated area for organizing shelf information within the library.",
+      },
+      {
+        title: "Role-Based Access",
+        description:
+          "Separate administrator and employee access to support different responsibilities within the application.",
+      },
+    ],
+
+    learning:
+      "This project strengthened my understanding of full-stack development with Laravel and Vue. I gained practical experience working with relational database structures, application routing, role-based access, and organizing a system around real library management requirements.",
+  },
 };
 
 type PageProps = {
@@ -56,6 +195,17 @@ export default async function ProjectDetails({ params }: PageProps) {
   if (!project) {
     notFound();
   }
+
+  const details = projectDetails[project.slug];
+
+  if (!details) {
+    notFound();
+  }
+
+  const projectType =
+    project.category === "Frontend Development"
+      ? "Frontend Application"
+      : "Full-Stack Application";
 
   return (
     <main className="min-h-screen">
@@ -96,13 +246,13 @@ export default async function ProjectDetails({ params }: PageProps) {
 
           <div className="flex flex-wrap gap-3">
             <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#ffffff" }}
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-medium transition-transform hover:-translate-y-1"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#ffffff" }}
+              className="rounded-full bg-foreground px-6 py-3 text-sm font-medium transition-transform hover:-translate-y-1"
             >
-            View GitHub ↗
+              View GitHub ↗
             </a>
 
             {project.liveUrl && (
@@ -124,21 +274,27 @@ export default async function ProjectDetails({ params }: PageProps) {
             <p className="text-xs uppercase tracking-widest text-muted">
               Category
             </p>
-            <p className="mt-2 text-sm font-medium">{project.category}</p>
+            <p className="mt-2 text-sm font-medium">
+              {project.category}
+            </p>
           </div>
 
           <div>
             <p className="text-xs uppercase tracking-widest text-muted">
               Status
             </p>
-            <p className="mt-2 text-sm font-medium">{project.status}</p>
+            <p className="mt-2 text-sm font-medium">
+              {project.status}
+            </p>
           </div>
 
           <div className="col-span-2 sm:col-span-1">
             <p className="text-xs uppercase tracking-widest text-muted">
               Project Type
             </p>
-            <p className="mt-2 text-sm font-medium">Frontend Application</p>
+            <p className="mt-2 text-sm font-medium">
+              {projectType}
+            </p>
           </div>
         </div>
       </section>
@@ -148,7 +304,7 @@ export default async function ProjectDetails({ params }: PageProps) {
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-[#202321]">
           <Image
             src={project.image}
-            alt={`${project.title} dashboard preview`}
+            alt={`${project.title} project preview`}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 90vw"
@@ -169,7 +325,7 @@ export default async function ProjectDetails({ params }: PageProps) {
         </div>
 
         <p className="max-w-3xl text-base leading-8 text-muted sm:text-lg">
-          {insightDetails.challenge}
+          {details.challenge}
         </p>
 
         <div className="border-t border-border pt-12">
@@ -182,7 +338,7 @@ export default async function ProjectDetails({ params }: PageProps) {
         </div>
 
         <p className="max-w-3xl border-t border-border pt-12 text-base leading-8 text-muted sm:text-lg">
-          {insightDetails.solution}
+          {details.solution}
         </p>
       </section>
 
@@ -198,7 +354,7 @@ export default async function ProjectDetails({ params }: PageProps) {
           </h2>
 
           <div className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {insightDetails.features.map((feature, index) => (
+            {details.features.map((feature, index) => (
               <article key={feature.title}>
                 <p className="text-sm text-muted">
                   {String(index + 1).padStart(2, "0")}
@@ -255,7 +411,7 @@ export default async function ProjectDetails({ params }: PageProps) {
           </div>
 
           <p className="max-w-3xl text-base leading-8 text-muted sm:text-lg">
-            {insightDetails.learning}
+            {details.learning}
           </p>
         </div>
       </section>
@@ -277,9 +433,9 @@ export default async function ProjectDetails({ params }: PageProps) {
             href="/#contact"
             style={{ color: "#ffffff" }}
             className="w-fit rounded-full bg-foreground px-7 py-4 text-sm font-medium transition-transform hover:-translate-y-1"
-            >
+          >
             Get in touch ↗
-        </Link>
+          </Link>
         </div>
       </section>
     </main>
