@@ -1,6 +1,6 @@
 const experiences = [
   {
-    role: "Senior Graphic Designer",
+    role: "Graphic Designer",
     company: "Foreign Cultural Organization Manila",
     period: "December 2023 — Present",
     location: "Onsite · Manila, Philippines",
@@ -11,11 +11,12 @@ const experiences = [
       "Collaborate with teams to deliver creative campaigns.",
       "Organize marketing, social media, and advertising activities.",
       "Interpret during international cultural meetings.",
+      "Research, report and Data collection.",
     ],
   },
   {
     role: "Customer Service Representative — Voice",
-    company: "iQor Fairview · Walmart Retail Account",
+    company: "iQor Fairview · Sales Account",
     period: "December 2022 — October 2023",
     location: "Onsite · Fairview, Philippines",
     description:
@@ -36,12 +37,13 @@ const experiences = [
       "Provided creative and multimedia design services for clients across different projects.",
     responsibilities: [
       "Designed websites, graphics, and branding materials.",
-      "Created educational articles and academic presentations for clients.",
+      "Facilitating education essay, articles and academic presentations for clients.",
+      "Assistance for handling 3d modeling using Sketch Up and rendering using Twinmotion.",
     ],
   },
   {
     role: "Data Annotator / Transcriptionist",
-    company: "Baidu China",
+    company: "Baidu Chinese – Arabic",
     period: "July 2021 — September 2021",
     location: "Remote",
     description:
