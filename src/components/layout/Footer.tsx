@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 const footerLinks = [
@@ -7,8 +8,37 @@ const footerLinks = [
   { label: "Experience", href: "/#experience" },
   { label: "Education", href: "/#education" },
   { label: "Skills", href: "/#skills" },
+  { label: "Certifications", href: "/certifications" },
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/#contact" },
+];
+
+const contactLinks = [
+  {
+    label: "Email Me ↗",
+    href: "mailto:bongalonmuhammadmichael@gmail.com",
+    external: false,
+  },
+  {
+    label: "Call Me",
+    href: "tel:+639477298078",
+    external: false,
+  },
+  {
+    label: "GitHub ↗",
+    href: "https://github.com/bongalonmuhammadmichael-png",
+    external: true,
+  },
+  {
+    label: "LinkedIn ↗",
+    href: "https://www.linkedin.com/in/bongalonmuhammadmichael",
+    external: true,
+  },
+  {
+    label: "Upwork ↗",
+    href: "https://www.upwork.com/freelancers/~014ed0e46288f9250e",
+    external: true,
+  },
 ];
 
 export default function Footer() {
@@ -68,21 +98,17 @@ export default function Footer() {
             </h3>
 
             <div className="mt-6 flex flex-col items-start gap-4">
-              <a
-                href="mailto:mmustafabongalonovic@gmail.com"
-                className="text-sm text-muted transition-colors hover:text-foreground"
-              >
-                Email Me ↗
-              </a>
-
-              <a
-                href="https://github.com/bongalonmuhammadmichael-png"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-muted transition-colors hover:text-foreground"
-              >
-                GitHub ↗
-              </a>
+              {contactLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noopener noreferrer" : undefined}
+                  className="text-sm text-muted transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -90,7 +116,7 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="flex flex-col gap-4 border-t border-border py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted">
-            © {new Date().getFullYear()} MustafaKB. All rights reserved.
+            © {new Date().getFullYear()} Mustafa. All rights reserved.
           </p>
 
           <p className="text-xs text-muted">
