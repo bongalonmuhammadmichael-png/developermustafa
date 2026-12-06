@@ -178,12 +178,12 @@ export default function Education() {
             <div className="flex justify-start pt-8">
               <Link
                 href="/certifications"
-                className="inline-flex items-center gap-3 text-sm font-semibold transition-opacity hover:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-accent px-7 py-4 text-sm font-medium text-background transition-all duration-300 hover:opacity-85"
               >
                 View All Certifications
-                <span aria-hidden="true">↗</span>
               </Link>
             </div>
+
           </div>
         </div>
 
