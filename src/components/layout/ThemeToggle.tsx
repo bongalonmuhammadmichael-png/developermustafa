@@ -2,6 +2,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
@@ -15,8 +16,12 @@ function getServerTheme(): Theme {
   return "light";
 }
 
-function subscribeToTheme() {
-  return () => {};
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener("portfolio-theme-change", callback);
+
+  return () => {
+    window.removeEventListener("portfolio-theme-change", callback);
+  };
 }
 
 export default function ThemeToggle() {
@@ -42,11 +47,13 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
       title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-lg text-foreground transition-colors duration-200 hover:bg-surface"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-200 hover:bg-surface"
     >
-      <span aria-hidden="true">
-        {theme === "light" ? "☾" : "☀"}
-      </span>
+      {theme === "light" ? (
+        <Moon size={17} strokeWidth={1.7} aria-hidden="true" />
+      ) : (
+        <Sun size={17} strokeWidth={1.7} aria-hidden="true" />
+      )}
     </button>
   );
 }

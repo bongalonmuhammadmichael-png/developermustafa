@@ -53,15 +53,16 @@ export default function Navbar() {
           <ThemeToggle />
         </div>
 
+      
         {/* Desktop Contact Button */}
         <Link
           href="#contact"
-          tabIndex={isMenuOpen ? 0 : -1}
           onClick={closeMenu}
-          className="button-primary mt-5 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-medium"
+          className="button-primary inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-medium"
         >
           Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span>
         </Link>
+
 
         {/* Mobile Menu Button */}
         <button
@@ -116,10 +117,17 @@ export default function Navbar() {
             </Link>
           ))}
 
+
           {/* Mobile Theme Toggle */}
-          <div className="mt-5 flex justify-start">
-            <ThemeToggle />
-          </div>
+          <Link
+            href="#contact"
+            tabIndex={isMenuOpen ? 0 : -1}
+            onClick={closeMenu}
+            className="button-primary mt-5 inline-flex items-center justify-center rounded-full px-6 py-4 text-sm font-medium"
+          >
+            Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span>
+          </Link>
+
 
           <Link
             href="#contact"

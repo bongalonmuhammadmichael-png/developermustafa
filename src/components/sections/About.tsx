@@ -43,7 +43,7 @@ export default function About() {
           {/* Personal Story */}
           <div className="max-w-3xl">
             <p className="text-xl leading-9 tracking-tight sm:text-2xl">
-              I&apos;m Bongalon M. Mustafa — a creative professional with a background
+              I&apos;m Bongalon Muhammad Mustafa — a creative professional with a background
               in multimedia design and a growing focus on web development.
               I enjoy combining creativity, technology, and problem-solving
               to build meaningful digital experiences.
