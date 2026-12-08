@@ -117,17 +117,18 @@ export default function Experience() {
                   {experience.description}
                 </p>
 
-                <ul className="mt-6 space-y-3">
+                
+                <ul className="mt-6 list-disc space-y-3 pl-5 marker:text-muted">
                   {experience.responsibilities.map((responsibility) => (
                     <li
                       key={responsibility}
-                      className="flex gap-3 text-sm leading-6 text-muted"
+                      className="text-sm leading-6 text-muted"
                     >
-                      <span className="text-accent">↗</span>
-                      <span>{responsibility}</span>
+                      {responsibility}
                     </li>
                   ))}
                 </ul>
+
               </div>
             </article>
           ))}
